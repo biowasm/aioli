@@ -426,6 +426,14 @@ const aioli = {
 
 		const FS = tool.module.FS;
 
+		// Rename the filesystem errors of Emscripten 2 tools ("Error") to the name Emscripten 6 tools look
+		// for (no change for v6 tools). Otherwise, a missing file in a v2 filesystem crashes a v6 tool
+		FS.ErrnoError.prototype.name = "ErrnoError";
+
+		// When an Emscripten 6 tool duplicates a file handle (e.g. "-o out.sam" redirects stdout to a file),
+		// reopen the shared file like Emscripten 2 did. Otherwise, closing the original also closes the copy
+		tool.module.PROXYFS.stream_ops.dup ??= tool.module.PROXYFS.stream_ops.open;
+
 		// The base module has the main filesystem, which other tools will mount
 		if(tool.isBaseModule) {
 			aioli._log(`Setting up ${tool.tool} with base module filesystem...`);
