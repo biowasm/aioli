@@ -1,6 +1,6 @@
 {
   "name": "@biowasm/aioli",
-  "version": "3.2.4",
+  "version": "3.2.5",
   "description": "A framework for building WebAssembly-based genomics tools",
   "keywords": [
     "biowasm",

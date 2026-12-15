@@ -432,7 +432,8 @@ const aioli = {
 
 		// When an Emscripten 6 tool duplicates a file handle (e.g. "-o out.sam" redirects stdout to a file),
 		// reopen the shared file like Emscripten 2 did. Otherwise, closing the original also closes the copy
-		tool.module.PROXYFS.stream_ops.dup ??= tool.module.PROXYFS.stream_ops.open;
+		if(tool.module.PROXYFS)
+			tool.module.PROXYFS.stream_ops.dup ??= tool.module.PROXYFS.stream_ops.open;
 
 		// The base module has the main filesystem, which other tools will mount
 		if(tool.isBaseModule) {
