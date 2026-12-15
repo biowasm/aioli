@@ -2,6 +2,20 @@
   "name": "@biowasm/aioli",
   "version": "3.2.4",
   "description": "A framework for building WebAssembly-based genomics tools",
+  "keywords": [
+    "biowasm",
+    "bioinformatics",
+    "genomics",
+    "webassembly",
+    "wasm",
+    "browser",
+    "samtools",
+    "bedtools",
+    "bcftools",
+    "minimap2",
+    "seqtk"
+  ],
+  "homepage": "https://biowasm.com/documentation",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/biowasm/aioli.git"
