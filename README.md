@@ -6,6 +6,39 @@ Aioli is a library for running genomics command-line tools in the browser using 
 
 ## Getting started
 
+```bash
+npm install @biowasm/aioli
+```
+
+```js
+import Aioli from "@biowasm/aioli";
+
+// Download samtools from the biowasm CDN
+const CLI = await new Aioli(["samtools/1.25"]);
+
+// Run it as you would on the command line
+const output = await CLI.exec("samtools view -H /samtools/examples/toy.sam");
+console.log(output);
+```
+
+Or load Aioli from the CDN, with no build step:
+
+```html
+<script src="https://biowasm.com/cdn/v3/aioli.js"></script>
+<script type="module">
+const CLI = await new Aioli(["samtools/1.25"]);
+
+// Run samtools on a file the user selects; mounting does not load the file into memory
+document.getElementById("myfile").addEventListener("change", async evt => {
+	const paths = await CLI.mount(evt.target.files);
+	const output = await CLI.exec(`samtools view -H ${paths[0]}`);
+	document.getElementById("output").innerText = output;
+});
+</script>
+
+<input id="myfile" type="file">
+<pre id="output"></pre>
+```
 * [Documentation](https://biowasm.com/documentation)
 * [List of supported packages](https://biowasm.com/cdn)
 
